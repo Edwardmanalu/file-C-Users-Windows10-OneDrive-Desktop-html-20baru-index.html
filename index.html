@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Absensi Online Berbasis Web</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef3f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      max-width: 600px;
+      background: white;
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .info {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }
+    th {
+      background-color: #007bff;
+      color: white;
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: gray;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Sistem Absensi Online Berbasis Web</h1>
+  </header>
+
+  <div class="container">
+    <form id="absensiForm">
+      <label>Nama Lengkap:</label>
+      <input type="text" id="nama" placeholder="Masukkan nama lengkap" required>
+
+      <label>NIM / NIP:</label>
+      <input type="text" id="id" placeholder="Masukkan NIM atau NIP" required>
+
+      <label>Jenis Kehadiran:</label>
+      <select id="status">
+        <option value="Masuk">Masuk</option>
+        <option value="Pulang">Pulang</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+      </select>
+
+      <label>Catatan (opsional):</label>
+      <textarea id="catatan" rows="2" placeholder="Tulis catatan bila perlu..."></textarea>
+
+      <div class="info">
+        <strong>Waktu Sekarang:</strong> <span id="waktuSekarang"></span>
+      </div>
+
+      <button type="button" onclick="simpanAbsensi()">Simpan Absensi</button>
+      <button type="button" onclick="tampilkanData()">Tampilkan Data</button>
+      <button type="button" onclick="hapusData()">Hapus Semua Data</button>
+    </form>
+
+    <div id="tabelData"></div>
+  </div>
+
+  <footer>
+    &copy; 2025 Sistem Absensi Online | HTML + CSS + JavaScript
+  </footer>
+
+  <script>
+    // tampilkan waktu secara real-time
+    function updateWaktu() {
+      const now = new Date();
+      document.getElementById('waktuSekarang').textContent = now.toLocaleString('id-ID');
+    }
+    setInterval(updateWaktu, 1000);
+    updateWaktu();
+
+    // fungsi simpan absensi
+    function simpanAbsensi() {
+      const nama = document.getElementById('nama').value.trim();
+      const id = document.getElementById('id').value.trim();
+      const status = document.getElementById('status').value;
+      const catatan = document.getElementById('catatan').value;
+      const waktu = document.getElementById('waktuSekarang').textContent;
+
+      if (!nama || !id) {
+        alert("Isi nama dan NIM/NIP terlebih dahulu!");
+        return;
+      }
+
+      const data = { nama, id, status, catatan, waktu };
+
+      let absensi = JSON.parse(localStorage.getItem('absensiData') || '[]');
+      absensi.push(data);
+      localStorage.setItem('absensiData', JSON.stringify(absensi));
+
+      alert("✅ Absensi berhasil disimpan!");
+      document.getElementById('absensiForm').reset();
+    }
+
+    // tampilkan data dari localStorage ke tabel
+    function tampilkanData() {
+      const data = JSON.parse(localStorage.getItem('absensiData') || '[]');
+      let html = "<h3>Data Absensi Tersimpan:</h3>";
+
+      if (data.length === 0) {
+        html += "<p>Belum ada data tersimpan.</p>";
+      } else {
+        html += `<table>
+          <tr>
+            <th>No</th>
+            <th>Nama</th>
+            <th>NIM/NIP</th>
+            <th>Kehadiran</th>
+            <th>Catatan</th>
+            <th>Waktu</th>
+          </tr>`;
+        data.forEach((item, i) => {
+          html += `<tr>
+            <td>${i + 1}</td>
+            <td>${item.nama}</td>
+            <td>${item.id}</td>
+            <td>${item.status}</td>
+            <td>${item.catatan}</td>
+            <td>${item.waktu}</td>
+          </tr>`;
+        });
+        html += `</table>`;
+      }
+      document.getElementById('tabelData').innerHTML = html;
+    }
+
+    // hapus semua data
+    function hapusData() {
+      if (confirm("Yakin ingin menghapus semua data absensi?")) {
+        localStorage.removeItem('absensiData');
+        document.getElementById('tabelData').innerHTML = "";
+        alert("Data absensi berhasil dihapus!");
+      }
+    }
+  </script>
+</body>
+</html>
+

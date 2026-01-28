@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kado Cinta 💌</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(120deg, #ff9a9e, #fecfef);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Poppins", sans-serif;
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 28px;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .gift {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      background: #ff4b5c;
+      border-radius: 15px;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .gift:hover {
+      transform: scale(1.1);
+    }
+
+    .ribbon {
+      position: absolute;
+      width: 30px;
+      height: 120px;
+      background: #fff;
+      left: 45px;
+      top: 0;
+      border-radius: 5px;
+    }
+
+    .ribbon::after {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 30px;
+      background: #fff;
+      top: 45px;
+      left: -45px;
+      border-radius: 5px;
+    }
+
+    .message {
+      margin-top: 20px;
+      display: none;
+      font-size: 18px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .share-btn {
+      display: none;
+      margin-top: 25px;
+      background: #25D366;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .share-btn:hover {
+      background: #1ebe5b;
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎁 Kado Cinta Spesial 💞</h1>
+
+  <div class="gift" id="gift">
+    <div class="ribbon"></div>
+  </div>
+
+  <div class="message" id="message">
+    💌 “Cinta ini bukan tentang seberapa sering kita bertemu, tapi seberapa tulus kita menjaga hati satu sama lain.” 💖
+  </div>
+
+  <a id="shareBtn" class="share-btn" target="_blank">💬 Bagikan ke WhatsApp</a>
+
+  <script>
+    const gift = document.getElementById("gift");
+    const message = document.getElementById("message");
+    const shareBtn = document.getElementById("shareBtn");
+
+    gift.addEventListener("click", () => {
+      gift.style.display = "none";
+      message.style.display = "block";
+      shareBtn.style.display = "inline-block";
+    });
+
+    // Ganti link ini setelah kamu upload halaman ke hosting kamu
+    const myLink = "https://contoh-linkmu.github.io/kado-cinta.html";
+    const text = encodeURIComponent("💝 Aku punya kado cinta spesial buat kamu! 🎁 Klik di sini 👉 " + myLink);
+    shareBtn.href = `https://wa.me/?text=${text}`;
+  </script>
+</body>
+</html>tml";
+"https://namakamu.
+
